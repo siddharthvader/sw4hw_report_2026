@@ -1,0 +1,3038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software for Hardware - Investment Thesis 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --border-color: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --accent-blue: #2563eb;
+            --accent-blue-dim: #1d4ed8;
+            --accent-green: #16a34a;
+            --accent-yellow: #ca8a04;
+            --accent-purple: #9333ea;
+            --accent-pink: #db2777;
+            --sidebar-width: 280px;
+            --highlight-bg: #fef3c7;
+            --highlight-border: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 0 24px 24px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .sidebar-header h1 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .nav-section {
+            margin-bottom: 8px;
+        }
+
+        .nav-section-title {
+            padding: 8px 24px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 24px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            border-left-color: var(--accent-blue);
+        }
+
+        .nav-item .nav-icon {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .nav-item.very-interested .nav-icon { background: var(--accent-green); }
+        .nav-item.somewhat-interested .nav-icon { background: var(--accent-yellow); }
+        .nav-item.not-interested .nav-icon { background: var(--text-muted); }
+
+        .nav-sub-item {
+            padding-left: 44px;
+            font-size: 13px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 48px 64px;
+            max-width: 1200px;
+        }
+
+        .hero {
+            margin-bottom: 64px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 700px;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 64px;
+            scroll-margin-top: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .interest-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .interest-badge.very-interested {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--accent-green);
+        }
+
+        .interest-badge.somewhat-interested {
+            background: rgba(234, 179, 8, 0.15);
+            color: var(--accent-yellow);
+        }
+
+        .interest-badge.not-interested {
+            background: rgba(113, 113, 122, 0.15);
+            color: var(--text-muted);
+        }
+
+        /* Thesis Cards */
+        .thesis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .thesis-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .thesis-card:hover {
+            border-color: var(--accent-blue-dim);
+            transform: translateY(-2px);
+        }
+
+        .thesis-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .thesis-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .thesis-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .thesis-card-icon.trend { background: rgba(168, 85, 247, 0.15); }
+        .thesis-card-icon.market { background: rgba(59, 130, 246, 0.15); }
+        .thesis-card-icon.stage { background: rgba(34, 197, 94, 0.15); }
+        .thesis-card-icon.founders { background: rgba(236, 72, 153, 0.15); }
+
+        .thesis-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .thesis-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .thesis-card ul {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .thesis-card li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .thesis-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+        }
+
+        /* Trend card styles */
+        .trend-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .trend-item {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .trend-label {
+            display: block;
+            font-weight: 600;
+            color: #a855f7;
+            font-size: 13px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .trend-item p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Market card styles */
+        .market-section {
+            margin-top: 20px;
+        }
+
+        .market-section-label {
+            display: block;
+            font-weight: 600;
+            color: #3b82f6;
+            font-size: 13px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .customer-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .customer-type {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .customer-icon {
+            font-size: 24px;
+        }
+
+        .customer-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .customer-desc {
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .market-callout {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(59, 130, 246, 0.02));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .callout-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .callout-text {
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .founder-subsection {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .founder-subsection:first-of-type {
+            margin-top: 12px;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .founder-subsection-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-pink);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .founder-subsection ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .founder-subsection li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .founder-subsection li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent-pink);
+        }
+
+        .ideal-team {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .team-member {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .team-role {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .team-desc {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .team-plus {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-pink);
+            flex-shrink: 0;
+        }
+
+        /* Stage Scale */
+        .stage-scale {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 16px 0;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+
+        .stage-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stage-emoji {
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .stage-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .stage-track {
+            flex: 1;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            position: relative;
+            min-width: 120px;
+        }
+
+        .stage-track-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), #84cc16);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .stage-marker {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--accent-green);
+            z-index: 1;
+        }
+
+        .stage-marker .stage-emoji {
+            font-size: 28px;
+        }
+
+        .stage-marker .stage-label {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        .stage-verdict {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 14px;
+            background: rgba(34, 197, 94, 0.08);
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .stage-verdict-emoji {
+            font-size: 28px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .stage-verdict-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .stage-verdict-text strong {
+            color: var(--accent-green);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Section Explanation */
+        .section-explanation {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+
+        .section-explanation p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Stage Mixed (for Simulation section) */
+        .stage-mixed {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stage-segment {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+        }
+
+        .segment-label {
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .segment-status {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .segment-status.late {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        .segment-status.mixed {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+        }
+
+        .segment-status.early {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .stage-note {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* IC Highlight */
+        .ic-highlight {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: var(--highlight-bg);
+            border: 1px solid var(--highlight-border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+
+        .ic-highlight-text {
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        /* Not Interested Section */
+        .not-interested-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+
+        .not-interested-content h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .not-interested-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .company-links-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .company-link-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .company-link-item:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .company-link-item img {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        /* Filters Bar */
+        .filters-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .filter-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: white;
+        }
+
+        .filter-results {
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .filter-results span {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .company-card.hidden {
+            display: none;
+        }
+
+        /* Subsection */
+        .subsection {
+            margin-bottom: 48px;
+            scroll-margin-top: 32px;
+        }
+
+        .subsection-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .subsection-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .company-count {
+            background: var(--bg-card);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Company Cards */
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .company-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .investors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .investor-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+
+        .investor-link:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+        }
+
+        .investor-link img {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+
+        .company-card:hover {
+            border-color: var(--accent-blue);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .company-card.highlighted {
+            background: var(--highlight-bg);
+            border-color: var(--highlight-border);
+            border-width: 2px;
+        }
+
+        .company-card.highlighted:hover {
+            border-color: var(--highlight-border);
+        }
+
+        .ic-info {
+            margin-top: 12px;
+            padding: 12px 14px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(217, 119, 6, 0.08));
+            border-radius: 10px;
+            border-left: 3px solid var(--highlight-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .ic-info-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .ic-info-text strong {
+            color: var(--text-primary);
+        }
+
+        .memo-link {
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .memo-link:hover {
+            transform: scale(1.03);
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+        }
+
+        .memo-link svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .company-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .company-favicon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .company-favicon img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .company-favicon .fallback {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .company-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .company-name-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .company-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .company-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .company-link {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            opacity: 0.7;
+        }
+
+        .company-link:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .company-link svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .company-link.website { color: var(--text-secondary); }
+        .company-link.salesforce { color: #00A1E0; }
+
+        .company-stage {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .company-stage.pre-seed { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); }
+        .company-stage.seed { background: rgba(34, 197, 94, 0.15); color: var(--accent-green); }
+        .company-stage.series-a { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+        .company-stage.series-b { background: rgba(236, 72, 153, 0.15); color: var(--accent-pink); }
+
+        .company-description {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .company-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .meta-value {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .founders-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .founder-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: rgba(10, 102, 194, 0.1);
+            border-radius: 6px;
+            color: #0a66c2;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+
+        .founder-link:hover {
+            background: rgba(10, 102, 194, 0.2);
+        }
+
+        .founder-link svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .met-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(22, 163, 74, 0.12);
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .met-badge svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .company-notes {
+            margin-top: 12px;
+            padding: 12px;
+            background: rgba(234, 179, 8, 0.08);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-yellow);
+        }
+
+        .company-notes p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* TODO Section */
+        .todo-section {
+            background: var(--bg-card);
+            border: 1px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+        }
+
+        .todo-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .todo-section p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .thesis-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Investment Thesis</h1>
+            <h2>Software for Hardware</h2>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Categories</div>
+            <a href="#ai-electronics" class="nav-item very-interested active">
+                <span class="nav-icon"></span>
+                AI for Electronics Design
+            </a>
+            <a href="#pcb-devices" class="nav-item nav-sub-item">PCB / General Devices</a>
+            <a href="#chips" class="nav-item nav-sub-item">Chips</a>
+
+            <a href="#simulation" class="nav-item somewhat-interested">
+                <span class="nav-icon"></span>
+                Simulation & Testing
+            </a>
+
+            <a href="#collaboration" class="nav-item not-interested">
+                <span class="nav-icon"></span>
+                Hardware Collaboration
+            </a>
+
+            <a href="#mechanical" class="nav-item not-interested">
+                <span class="nav-icon"></span>
+                AI for Mechanical Eng.
+            </a>
+        </div>
+
+        <div class="nav-section" style="margin-top: 24px;">
+            <div class="nav-section-title">Legend</div>
+            <div class="nav-item" style="cursor: default;">
+                <span class="nav-icon" style="background: var(--accent-green);"></span>
+                Very Interested
+            </div>
+            <div class="nav-item" style="cursor: default;">
+                <span class="nav-icon" style="background: var(--accent-yellow);"></span>
+                Somewhat Interested
+            </div>
+            <div class="nav-item" style="cursor: default;">
+                <span class="nav-icon" style="background: var(--text-muted);"></span>
+                Not Interested
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="hero">
+            <span class="hero-badge">2026 Investment Focus</span>
+            <h1>Software for Hardware</h1>
+            <p class="hero-subtitle">AI-powered tools transforming electronics design, chip development, and hardware engineering workflows.</p>
+        </header>
+
+        <!-- AI for Electronics Section -->
+        <section id="ai-electronics" class="section">
+            <div class="section-header">
+                <h2>AI for Electronics Design</h2>
+                <span class="interest-badge very-interested">Very Interested</span>
+            </div>
+
+            <!-- Thesis Cards -->
+            <div class="thesis-grid">
+                <div class="thesis-card full-width">
+                    <div class="thesis-card-header">
+                        <div class="thesis-card-icon trend">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+                        </div>
+                        <h3>Trend</h3>
+                    </div>
+                    <p>A culmination of three converging forces:</p>
+                    <div class="trend-columns">
+                        <div class="trend-item">
+                            <span class="trend-label">Capability Step-Change</span>
+                            <p>Frontier models can now reliably work with structured design artifacts (code, constraints, netlists/HDLs, layouts-as-data), and ML methods are increasingly credible in adjacent domains like simulation and verification.</p>
+                        </div>
+                        <div class="trend-item">
+                            <span class="trend-label">Demand Shock</span>
+                            <p>The world is building more electronics than ever. GPUs are the headline, but this downstream impacts boards, power, and memory. We're also seeing an increase in sensors for vehicles/robotics as everything gets more chips embedded.</p>
+                        </div>
+                        <div class="trend-item">
+                            <span class="trend-label">Talent Scarcity</span>
+                            <p>Deep EE expertise is not scaling with complexity. Teams are stretched, senior talent is expensive, and fewer people are being trained to replace retiring domain experts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="thesis-card full-width">
+                    <div class="thesis-card-header">
+                        <div class="thesis-card-icon market">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                        </div>
+                        <h3>Market</h3>
+                    </div>
+                    <p>Tools for hardware engineers that accelerate and improve the hardware design process. This will be a <strong>complement OR replacement</strong> to current tools like Cadence, Altium, etc.</p>
+
+                    <div class="market-section">
+                        <span class="market-section-label">Target Customers</span>
+                        <div class="customer-types">
+                            <div class="customer-type">
+                                <span class="customer-icon">&#127981;</span>
+                                <span class="customer-name">Large Hardware Companies</span>
+                                <span class="customer-desc">Where chip/PCB design is core work: AMD, Intel, NVIDIA, Apple</span>
+                            </div>
+                            <div class="customer-type">
+                                <span class="customer-icon">&#128663;</span>
+                                <span class="customer-name">Large Enterprises</span>
+                                <span class="customer-desc">Hardware important but not core: BMW, Rivian, Anduril, Tesla, Amazon</span>
+                            </div>
+                            <div class="customer-type">
+                                <span class="customer-icon">&#128640;</span>
+                                <span class="customer-name">New Startups</span>
+                                <span class="customer-desc">Robotics, space, defense tech in SF/LA: Astranis, Neros, Saronic</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="market-section">
+                        <span class="market-section-label">Opportunity Areas</span>
+                        <p>Build tools that <strong>speed up the design process</strong> (faster debugging) or <strong>"do the work"</strong> like Quilter where software acts as a layout engineer. Attack time/money-intensive areas: layout, packaging, simulation, design, verification.</p>
+                    </div>
+
+                    <div class="market-callout">
+                        <span class="callout-icon">&#128176;</span>
+                        <span class="callout-text"><strong>Where the money is:</strong> Large enterprises who already pay millions for existing tools and have large headcount of hardware engineers. Unlikely to invest without proof of enterprise traction.</span>
+                    </div>
+                </div>
+
+                <div class="thesis-card">
+                    <div class="thesis-card-header">
+                        <div class="thesis-card-icon stage">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        </div>
+                        <h3>Market Timing</h3>
+                    </div>
+                    <div class="stage-scale">
+                        <div class="stage-item">
+                            <span class="stage-emoji">&#127793;</span>
+                            <span class="stage-label">Early</span>
+                        </div>
+                        <div class="stage-track">
+                            <div class="stage-track-fill" style="width: 50%;"></div>
+                            <div class="stage-marker" style="left: 50%;">
+                                <span class="stage-emoji">&#127823;</span>
+                                <span class="stage-label">Ripe</span>
+                            </div>
+                        </div>
+                        <div class="stage-item">
+                            <span class="stage-emoji">&#129365;</span>
+                            <span class="stage-label">Late</span>
+                        </div>
+                    </div>
+                    <div class="stage-verdict">
+                        <span class="stage-verdict-emoji">&#127823;</span>
+                        <span class="stage-verdict-text"><strong>Ripe</strong> &mdash; 2026 is the year to make a bet. Most companies at Seed/Series A, a few at B. Opportunity to invest at our typical stage.</span>
+                    </div>
+                </div>
+
+                <div class="thesis-card">
+                    <div class="thesis-card-header">
+                        <div class="thesis-card-icon founders">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>Founder Archetype</h3>
+                    </div>
+                    <div class="founder-subsection">
+                        <span class="founder-subsection-label">Skills & Personas That Work</span>
+                        <ul>
+                            <li>Very technical background</li>
+                            <li>Prior hardware industry experience (knows the problem firsthand)</li>
+                            <li>Ability to sell into the market (or has a co-founder who can)</li>
+                        </ul>
+                    </div>
+                    <div class="founder-subsection">
+                        <span class="founder-subsection-label">Ideal Team Composition</span>
+                        <div class="ideal-team">
+                            <div class="team-member">
+                                <span class="team-role">Industry Veteran</span>
+                                <span class="team-desc">Knows the space, sales cycle, and problem deeply</span>
+                            </div>
+                            <span class="team-plus">+</span>
+                            <div class="team-member">
+                                <span class="team-role">Technical Expert</span>
+                                <span class="team-desc">PhD in related field, deep technical chops</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Companies of Interest Section -->
+            <h2 class="section-title" id="companies-header">Companies of Interest</h2>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <span class="filter-label">Met Status:</span>
+                    <div class="filter-buttons" data-filter="met">
+                        <button class="filter-btn active" data-value="all">All</button>
+                        <button class="filter-btn" data-value="true">Met</button>
+                        <button class="filter-btn" data-value="false">Not Met</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Series:</span>
+                    <div class="filter-buttons" data-filter="series">
+                        <button class="filter-btn active" data-value="all">All</button>
+                        <button class="filter-btn" data-value="pre-seed">Pre-Seed</button>
+                        <button class="filter-btn" data-value="seed">Seed</button>
+                        <button class="filter-btn" data-value="series-a">Series A</button>
+                        <button class="filter-btn" data-value="series-b">Series B</button>
+                    </div>
+                </div>
+                <div class="filter-results">
+                    <span id="visible-count">15</span> of <span id="total-count">15</span> companies
+                </div>
+            </div>
+
+            <!-- PCB / General Devices Subsection -->
+            <div id="pcb-devices" class="subsection">
+                <div class="subsection-header">
+                    <h3>PCB / General Devices</h3>
+                    <span class="company-count">8 companies</span>
+                </div>
+
+                <div class="company-grid">
+                    <!-- Flux -->
+                    <div class="company-card" data-met="true" data-series="series-b">
+                        <div class="met-badge" title="Met with team">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                            Met
+                        </div>
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=flux.ai&sz=64" alt="Flux" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">F</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Flux</span>
+                                    <div class="company-links">
+                                        <a href="https://www.flux.ai/p" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/0011E00001khKqXQAU/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage series-b">Series B</span>
+                            </div>
+                        </div>
+                        <p class="company-description">AI-powered PCB design platform that automates planning, schematic generation, layout, and manufacturing preparation in a browser-based environment.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://baincapitalventures.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=baincapitalventures.com&sz=32" alt="Bain Capital Ventures">Bain Capital Ventures
+                                    </a>
+                                    <a href="https://www.8vc.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=8vc.com&sz=32" alt="8VC">8VC
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/matthias-wagner-5220b047/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Matthias Wagner
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="company-notes">
+                            <p>We met in July/Aug and they had a very big retention problem (since they were primarily targeting amateurs), so we passed. 8VC ended up doing this round in Nov/Dec.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quilter -->
+                    <div class="company-card highlighted" data-met="true" data-series="series-b">
+                        <div class="met-badge" title="Met with team">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                            Met
+                        </div>
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=quilter.ai&sz=64" alt="Quilter" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">Q</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Quilter</span>
+                                    <div class="company-links">
+                                        <a href="https://www.quilter.ai/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003Aag96QAB/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage series-b">Series B</span>
+                            </div>
+                        </div>
+                        <p class="company-description">Physics-driven AI that automates PCB layout design, enabling engineers to generate multiple fabrication-ready board designs in hours rather than weeks.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.benchmark.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=benchmark.com&sz=32" alt="Benchmark">Benchmark
+                                    </a>
+                                    <a href="https://www.indexventures.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=indexventures.com&sz=32" alt="Index">Index
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/sergiynesterenko/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Sergiy Nesterenko
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="company-notes">
+                            <p>Kind of happy to not be in this one right now given the price and how long it is still taking to make the product work.</p>
+                        </div>
+                        <div class="ic-info">
+                            <span class="ic-info-text">Brought to <strong>Investment Committee</strong> in March 2025</span>
+                            <a href="https://scalevp.app.box.com/file/1798383440403?s=ui4hvdtz4j55ii5146wwmk7lbm7wl2u7" target="_blank" class="memo-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                Memo
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Circuit Mind -->
+                    <div class="company-card" data-met="false" data-series="seed">
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=circuitmind.io&sz=64" alt="Circuit Mind" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">C</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Circuit Mind</span>
+                                    <div class="company-links">
+                                        <a href="https://www.circuitmind.io/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/0011E00001pU10EQAS/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage seed">Seed</span>
+                            </div>
+                        </div>
+                        <p class="company-description">AI-powered automation for electronics design, enabling engineers to generate PCB schematics, bills of materials, and design analysis in seconds rather than weeks.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.lorimerventures.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=lorimerventures.com&sz=32" alt="Lorimer">Lorimer Ventures
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/tomide-adesanmi-6394b8105" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Tomide Adesanmi
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="company-notes">
+                            <p>Raising in March, we have an in with the seed investors. Deeper into talks with AWS and have contracts with Apple, Schneider Electric, and BAE. Founder is moving to SF in Q1.</p>
+                        </div>
+                    </div>
+
+                    <!-- Cady Solutions -->
+                    <div class="company-card" data-met="true" data-series="seed">
+                        <div class="met-badge" title="Met with team">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                            Met
+                        </div>
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=cadysolutions.com&sz=64" alt="Cady Solutions" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">C</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Cady Solutions</span>
+                                    <div class="company-links">
+                                        <a href="https://www.cadysolutions.com/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003AaevRQAR/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage seed">Seed</span>
+                            </div>
+                        </div>
+                        <p class="company-description">Smart automation software for analyzing and optimizing electrical schematics through intelligent automation technology.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://root.vc/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=root.vc&sz=32" alt="Root">Root Ventures
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/gilad-shapira-197170a5/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Gilad Shapira
+                                    </a>
+                                    <a href="https://linkedin.com/in/tal-ben-porath-21a67a134/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Tal Ben-Porath
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="company-notes">
+                            <p>Primarily focused on debugging. They have some good logos like Rivian. Based in Israel but are out here a few times a year.</p>
+                        </div>
+                    </div>
+
+                    <!-- Assemble Labs -->
+                    <div class="company-card" data-met="true" data-series="seed">
+                        <div class="met-badge" title="Met with team">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                            Met
+                        </div>
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=assemblelabs.co&sz=64" alt="Assemble Labs" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">A</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Assemble Labs</span>
+                                    <div class="company-links">
+                                        <a href="https://assemblelabs.co/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us00000AzsQoIAJ/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage seed">Seed</span>
+                            </div>
+                        </div>
+                        <p class="company-description">AI-powered development tool that integrates hardware knowledge (schematics, datasheets) directly into firmware development IDEs, enabling faster embedded systems development.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.menlovc.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=menlovc.com&sz=32" alt="Menlo">Menlo Ventures
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/nimabanai" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Nima Banai
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Arena -->
+                    <div class="company-card" data-met="true" data-series="series-b">
+                        <div class="met-badge" title="Met with team">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                            Met
+                        </div>
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=arena-ai.com&sz=64" alt="Arena" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">A</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Arena</span>
+                                    <div class="company-links">
+                                        <a href="https://www.arena-ai.com/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003Aaed4QAB/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage series-b">Series B</span>
+                            </div>
+                        </div>
+                        <p class="company-description">AI-powered product lifecycle management platform for hardware teams, streamlining design collaboration and manufacturing workflows.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://initialized.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=initialized.com&sz=32" alt="Initialized">Initialized
+                                    </a>
+                                    <a href="https://goldcrest.vc/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=goldcrest.vc&sz=32" alt="Goldcrest">Goldcrest
+                                    </a>
+                                    <a href="https://foundersfund.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=foundersfund.com&sz=32" alt="FF">Founders Fund
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/pratap-ranade-7272829" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Pratap Ranade
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="company-notes">
+                            <p>Met in NY in August. Founder seemed very sharp. They have Anduril, AMD, and BMW as customers.</p>
+                        </div>
+                    </div>
+
+                    <!-- Atopile -->
+                    <div class="company-card" data-met="false" data-series="pre-seed">
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=atopile.io&sz=64" alt="Atopile" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">A</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Atopile</span>
+                                    <div class="company-links">
+                                        <a href="https://atopile.io/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us000004cQUgIAM/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage pre-seed">Pre-Seed</span>
+                            </div>
+                        </div>
+                        <p class="company-description">Enables engineers to design electronic circuit boards using code-based workflows, incorporating version control, modularity, and automated validation.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.ycombinator.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=ycombinator.com&sz=32" alt="YC">Y Combinator
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/timotheepeter/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Timothee Peter
+                                    </a>
+                                    <a href="https://linkedin.com/in/matthew-wildoer-467a4992/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Matthew Wildoer
+                                    </a>
+                                    <a href="https://linkedin.com/in/narayan-powderly-21949a180/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Narayan Powderly
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diode -->
+                    <div class="company-card" data-met="false" data-series="series-a">
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=diode.computer&sz=64" alt="Diode" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">D</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Diode</span>
+                                    <div class="company-links">
+                                        <a href="https://www.diode.computer/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us000009t22YIAQ/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage series-a">Series A</span>
+                            </div>
+                        </div>
+                        <p class="company-description">Designs and manufactures custom circuit boards using AI-powered tools that convert requirements into manufacturable PCB designs.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://a16z.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=a16z.com&sz=32" alt="a16z">a16z
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/lennykhazan" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Lenny Khazan
+                                    </a>
+                                    <a href="https://linkedin.com/in/d-asnaghi" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        D. Asnaghi
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chips Subsection -->
+            <div id="chips" class="subsection">
+                <div class="subsection-header">
+                    <h3>Chips</h3>
+                    <span class="company-count">7 companies</span>
+                </div>
+
+                <div class="company-grid">
+                    <!-- Silimate -->
+                    <div class="company-card" data-met="false" data-series="seed">
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=silimate.com&sz=64" alt="Silimate" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">S</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Silimate</span>
+                                    <div class="company-links">
+                                        <a href="https://silimate.com/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003NpbbGQAR/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage seed">Seed</span>
+                            </div>
+                        </div>
+                        <p class="company-description">AI-powered chip design automation platform that accelerates semiconductor development workflows.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.somacap.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=somacap.com&sz=32" alt="Soma">Soma Capital
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/annwuhoo" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Ann Wu
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Architect -->
+                    <div class="company-card" data-met="false" data-series="seed">
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=architectlabs.com&sz=64" alt="Architect" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">A</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Architect</span>
+                                    <div class="company-links">
+                                        <a href="https://www.architectchips.com/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us00000OxlZmIAJ/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage seed">Seed</span>
+                            </div>
+                        </div>
+                        <p class="company-description">Builds AI models and systems to automate chip design, aiming to cut ASIC design time, cost, and human labor by 20x through intelligent hardware optimization.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.together.fund/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=together.fund&sz=32" alt="Together Fund">Together Fund
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="company-notes">
+                            <p>Raising in a month.</p>
+                        </div>
+                    </div>
+
+                    <!-- Partcl -->
+                    <div class="company-card" data-met="false" data-series="pre-seed">
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=partcl.com&sz=64" alt="Partcl" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">P</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Partcl</span>
+                                    <div class="company-links">
+                                        <a href="https://www.partcl.com/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us00000IgvUAIAZ/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage pre-seed">Pre-Seed</span>
+                            </div>
+                        </div>
+                        <p class="company-description">AI-powered chip design platform focused on accelerating semiconductor development and optimization.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.ycombinator.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=ycombinator.com&sz=32" alt="YC">Y Combinator
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/vamshibalanaga" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Vamshi Balanaga
+                                    </a>
+                                    <a href="https://linkedin.com/in/william-salcedo/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        William Salcedo
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="company-notes">
+                            <p>Seems like a talented team.</p>
+                        </div>
+                    </div>
+
+                    <!-- CircuitLeap -->
+                    <div class="company-card" data-met="false" data-series="seed">
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=circuitleap.ai&sz=64" alt="CircuitLeap" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">C</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">CircuitLeap</span>
+                                    <div class="company-links">
+                                        <a href="https://www.circuitleap.ai/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us000009FjR4IAK/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage seed">Seed</span>
+                            </div>
+                        </div>
+                        <p class="company-description">Uses AI and parallel computing to accelerate analog circuit design by automating manual steps and enabling faster optimization cycles.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.array.vc/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=array.vc&sz=32" alt="Array">Array
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/david-tournatory-2861392" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        David Tournatory
+                                    </a>
+                                    <a href="https://linkedin.com/in/nuno-louren%C3%A7o-528a051/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Nuno Lourenco
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bronco -->
+                    <div class="company-card" data-met="false" data-series="seed">
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=bronco.ai&sz=64" alt="Bronco" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">B</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Bronco</span>
+                                    <div class="company-links">
+                                        <a href="https://www.bronco.ai/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003LIiucQAD/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage seed">Seed</span>
+                            </div>
+                        </div>
+                        <p class="company-description">AI-powered chip design automation platform streamlining semiconductor development workflows.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.eladgil.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=eladgil.com&sz=32" alt="Elad Gil">Elad Gil
+                                    </a>
+                                    <a href="https://www.8vc.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=8vc.com&sz=32" alt="8VC">8VC
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/jeffreyzpan/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Jeffrey Pan
+                                    </a>
+                                    <a href="https://linkedin.com/in/dluozhang/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Dluo Zhang
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="company-notes">
+                            <p>Have heard it's not really working.</p>
+                        </div>
+                    </div>
+
+                    <!-- Voltai -->
+                    <div class="company-card" data-met="false" data-series="series-a">
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=voltai.com&sz=64" alt="Voltai" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">V</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Voltai</span>
+                                    <div class="company-links">
+                                        <a href="https://voltai.com/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us00000DW8SrIAL/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage series-a">Series A</span>
+                            </div>
+                        </div>
+                        <p class="company-description">AI-powered semiconductor design platform accelerating chip development and optimization workflows.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.sequoiacap.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=sequoiacap.com&sz=32" alt="Sequoia">Sequoia
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ricursive -->
+                    <div class="company-card" data-met="false" data-series="series-a">
+                        <div class="company-card-header">
+                            <div class="company-favicon">
+                                <img src="https://www.google.com/s2/favicons?domain=ricursive.com&sz=64" alt="Ricursive" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span class="fallback" style="display:none;">R</span>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-name-row">
+                                    <span class="company-name">Ricursive</span>
+                                    <div class="company-links">
+                                        <a href="https://www.ricursive.com/" target="_blank" class="company-link website" title="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                        <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us00000UVrLTIA1/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <span class="company-stage series-a">Series A</span>
+                            </div>
+                        </div>
+                        <p class="company-description">Uses AI to optimize chip design while developing chips that enable more advanced AI systems, creating a recursive loop to accelerate progress.</p>
+                        <div class="company-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Investors</span>
+                                <div class="investors-list">
+                                    <a href="https://www.sequoiacap.com/" target="_blank" class="investor-link">
+                                        <img src="https://www.google.com/s2/favicons?domain=sequoiacap.com&sz=32" alt="Sequoia">Sequoia
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Founders</span>
+                                <div class="founders-list">
+                                    <a href="https://linkedin.com/in/adgoldie/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Anne Goldie
+                                    </a>
+                                    <a href="https://linkedin.com/in/azalia-mirhoseini-a5308522/" target="_blank" class="founder-link">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                        Azalia Mirhoseini
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulation and Testing Section -->
+        <section id="simulation" class="section">
+            <div class="section-header">
+                <h2>Simulation & Testing</h2>
+                <span class="interest-badge somewhat-interested">Somewhat Interested</span>
+            </div>
+
+            <!-- Thesis Cards -->
+            <div class="thesis-grid">
+                <div class="thesis-card full-width">
+                    <div class="thesis-card-header">
+                        <div class="thesis-card-icon trend">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+                        </div>
+                        <h3>Trend</h3>
+                    </div>
+                    <p>Driven by compute and data advances:</p>
+                    <div class="trend-columns">
+                        <div class="trend-item">
+                            <span class="trend-label">Compute Explosion</span>
+                            <p>Explosion in availability and decrease in cost. Allows for simulations to be run faster and cheaper, plus ML can be run over the data effectively.</p>
+                        </div>
+                        <div class="trend-item">
+                            <span class="trend-label">Data Processing</span>
+                            <p>Can process an unbelievable amount of data now. Things like embeddings help you find edge cases in different scenarios very effectively.</p>
+                        </div>
+                        <div class="trend-item">
+                            <span class="trend-label">Device Proliferation</span>
+                            <p>You have to believe that more physical devices (hardware + robotics + vehicles) will be built for this to be a really big category.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="thesis-card full-width">
+                    <div class="thesis-card-header">
+                        <div class="thesis-card-icon market">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                        </div>
+                        <h3>Market</h3>
+                    </div>
+                    <p>Tools that help with hardware and device testing. Can be a <strong>replacement for Ansys, Autodesk, Dassault</strong>, etc. but also can be a replacement for manual testing of devices in the real world.</p>
+
+                    <div class="market-section">
+                        <span class="market-section-label">Target Customers</span>
+                        <div class="customer-types">
+                            <div class="customer-type">
+                                <span class="customer-icon">&#127981;</span>
+                                <span class="customer-name">Same as Electronics</span>
+                                <span class="customer-desc">Large hardware companies, large enterprises, new startups</span>
+                            </div>
+                            <div class="customer-type">
+                                <span class="customer-icon">&#128663;</span>
+                                <span class="customer-name">Bigger Budgets</span>
+                                <span class="customer-desc">Can sell to larger budgets at BMW, Rivian since problem is bigger (not just electronics, but entire car)</span>
+                            </div>
+                            <div class="customer-type">
+                                <span class="customer-icon">&#129302;</span>
+                                <span class="customer-name">Autonomy Companies</span>
+                                <span class="customer-desc">New robotics and autonomous vehicle companies need complete simulation environments</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="market-callout">
+                        <span class="callout-icon">&#9989;</span>
+                        <span class="callout-text"><strong>Adoption advantage:</strong> These tools have gotten more adoption than design tools since they allow you to test and find things you couldn't before, and automates testing which engineers don't love doing anyways.</span>
+                    </div>
+                </div>
+
+                <div class="thesis-card">
+                    <div class="thesis-card-header">
+                        <div class="thesis-card-icon stage">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        </div>
+                        <h3>Market Timing</h3>
+                    </div>
+                    <div class="stage-mixed">
+                        <div class="stage-segment">
+                            <span class="segment-label">Vehicle Sim</span>
+                            <span class="segment-status late">Late for us</span>
+                        </div>
+                        <div class="stage-segment">
+                            <span class="segment-label">Robotics Sim</span>
+                            <span class="segment-status mixed">Mixed</span>
+                        </div>
+                        <div class="stage-segment">
+                            <span class="segment-label">Physics Sim</span>
+                            <span class="segment-status early">Mostly Seed/A</span>
+                        </div>
+                    </div>
+                    <p class="stage-note">This is why we're only "somewhat interested" &mdash; winners are too mature, and new companies don't have the traction we want yet.</p>
+                </div>
+
+                <div class="thesis-card">
+                    <div class="thesis-card-header">
+                        <div class="thesis-card-icon founders">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>Founder Archetype</h3>
+                    </div>
+                    <div class="founder-subsection">
+                        <span class="founder-subsection-label">Skills & Personas That Work</span>
+                        <ul>
+                            <li>Very technical background</li>
+                            <li>Prior hardware industry experience (knows the problem firsthand)</li>
+                            <li>Ability to sell into the market (or has a co-founder who can)</li>
+                        </ul>
+                    </div>
+                    <div class="founder-subsection">
+                        <span class="founder-subsection-label">Ideal Team Composition</span>
+                        <div class="ideal-team">
+                            <div class="team-member">
+                                <span class="team-role">Industry Veteran</span>
+                                <span class="team-desc">Knows the space, sales cycle, and problem deeply</span>
+                            </div>
+                            <span class="team-plus">+</span>
+                            <div class="team-member">
+                                <span class="team-role">Technical Expert</span>
+                                <span class="team-desc">PhD in related field, deep technical chops</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title" id="sim-companies">Companies</h2>
+
+            <!-- Filters for Simulation Section -->
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <span class="filter-label">Met Status:</span>
+                    <div class="filter-buttons" data-filter="sim-met">
+                        <button class="filter-btn active" data-value="all">All</button>
+                        <button class="filter-btn" data-value="true">Met</button>
+                        <button class="filter-btn" data-value="false">Not Met</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Series:</span>
+                    <div class="filter-buttons" data-filter="sim-series">
+                        <button class="filter-btn active" data-value="all">All</button>
+                        <button class="filter-btn" data-value="seed">Seed</button>
+                        <button class="filter-btn" data-value="series-a">Series A</button>
+                        <button class="filter-btn" data-value="series-b">Series B</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="company-grid" id="sim-company-grid">
+                <!-- ReSim -->
+                <div class="company-card" data-met="true" data-series="seed">
+                    <div class="met-badge" title="Met with team">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                        Met
+                    </div>
+                    <div class="company-card-header">
+                        <div class="company-favicon">
+                            <img src="https://www.google.com/s2/favicons?domain=resim.ai&sz=64" alt="ReSim" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <span class="fallback" style="display:none;">R</span>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name-row">
+                                <span class="company-name">ReSim</span>
+                                <div class="company-links">
+                                    <a href="https://resim.ai/" target="_blank" class="company-link website" title="Website">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    </a>
+                                    <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003LKg62QAD/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <span class="company-stage seed">Seed</span>
+                        </div>
+                    </div>
+                    <p class="company-description">Robotics and vehicle simulation platform for testing autonomous systems.</p>
+                    <div class="company-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Investors</span>
+                            <div class="investors-list">
+                                <a href="https://lsvp.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=lsvp.com&sz=32" alt="Lightspeed">Lightspeed
+                                </a>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Founders</span>
+                            <div class="founders-list">
+                                <a href="https://linkedin.com/in/simon-box-8090379a/" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Simon Box
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="company-notes">
+                        <p>Good team and decent traction, but not quite the inflection we wanted to see back in November.</p>
+                    </div>
+                </div>
+
+                <!-- Zero Matter -->
+                <div class="company-card" data-met="false" data-series="series-b">
+                    <div class="company-card-header">
+                        <div class="company-favicon">
+                            <img src="https://www.google.com/s2/favicons?domain=zeromatter.com&sz=64" alt="Zero Matter" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <span class="fallback" style="display:none;">Z</span>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name-row">
+                                <span class="company-name">Zero Matter</span>
+                                <div class="company-links">
+                                    <a href="https://zeromatter.com/" target="_blank" class="company-link website" title="Website">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    </a>
+                                    <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us000004giLhIAI/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <span class="company-stage series-b">Series B</span>
+                        </div>
+                    </div>
+                    <p class="company-description">Vehicle simulation platform for autonomous driving development.</p>
+                    <div class="company-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Investors</span>
+                            <div class="investors-list">
+                                <a href="https://twosigmaventures.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=twosigmaventures.com&sz=32" alt="Two Sigma">Two Sigma Ventures
+                                </a>
+                                <a href="https://sparkvc.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=sparkvc.com&sz=32" alt="Spark">Spark
+                                </a>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Founders</span>
+                            <div class="founders-list">
+                                <a href="https://linkedin.com/in/ianglow/" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Ian Glow
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="company-notes">
+                        <p>Last round was pretty big (post was >$1b), so might be tough for us to do a future round.</p>
+                    </div>
+                </div>
+
+                <!-- Parallax Worlds -->
+                <div class="company-card" data-met="true" data-series="seed">
+                    <div class="met-badge" title="Met with team">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                        Met
+                    </div>
+                    <div class="company-card-header">
+                        <div class="company-favicon">
+                            <img src="https://www.google.com/s2/favicons?domain=parallaxworlds.com&sz=64" alt="Parallax Worlds" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <span class="fallback" style="display:none;">P</span>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name-row">
+                                <span class="company-name">Parallax Worlds</span>
+                                <div class="company-links">
+                                    <a href="https://www.parallaxworlds.com/" target="_blank" class="company-link website" title="Website">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    </a>
+                                    <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us000000DnQI2IAN/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <span class="company-stage seed">Seed</span>
+                        </div>
+                    </div>
+                    <p class="company-description">Simulation platform for robotics and autonomous systems.</p>
+                    <div class="company-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Investors</span>
+                            <div class="investors-list">
+                                <a href="https://conviction.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=conviction.com&sz=32" alt="Conviction">Conviction
+                                </a>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Founders</span>
+                            <div class="founders-list">
+                                <a href="https://linkedin.com/in/tanmay-agarwal/" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Tanmay Agarwal
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="company-notes">
+                        <p>Good team, but too early for us (just some POCs with good logos).</p>
+                    </div>
+                </div>
+
+                <!-- Bifrost -->
+                <div class="company-card" data-met="true" data-series="series-a">
+                    <div class="met-badge" title="Met with team">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                        Met
+                    </div>
+                    <div class="company-card-header">
+                        <div class="company-favicon">
+                            <img src="https://www.google.com/s2/favicons?domain=bifrost.ai&sz=64" alt="Bifrost" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <span class="fallback" style="display:none;">B</span>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name-row">
+                                <span class="company-name">Bifrost</span>
+                                <div class="company-links">
+                                    <a href="https://www.bifrost.ai/" target="_blank" class="company-link website" title="Website">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    </a>
+                                    <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003GY60EQAT/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <span class="company-stage series-a">Series A</span>
+                        </div>
+                    </div>
+                    <p class="company-description">AI-powered synthetic data generation for robotics and autonomous systems.</p>
+                    <div class="company-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Investors</span>
+                            <div class="investors-list">
+                                <a href="https://www.luxcapital.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=luxcapital.com&sz=32" alt="Lux">Lux
+                                </a>
+                                <a href="https://www.peakxv.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=peakxv.com&sz=32" alt="Peak XV">Peak XV
+                                </a>
+                                <a href="https://www.carbide.vc/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=carbide.vc&sz=32" alt="Carbide">Carbide
+                                </a>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Founders</span>
+                            <div class="founders-list">
+                                <a href="https://linkedin.com/in/charles-wzx" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Charles Wang
+                                </a>
+                                <a href="https://linkedin.com/in/sk-ara" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    SK Ara
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="company-notes">
+                        <p>TD in November.</p>
+                    </div>
+                </div>
+
+                <!-- Nominal -->
+                <div class="company-card" data-met="false" data-series="series-a">
+                    <div class="company-card-header">
+                        <div class="company-favicon">
+                            <img src="https://www.google.com/s2/favicons?domain=nominal.io&sz=64" alt="Nominal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <span class="fallback" style="display:none;">N</span>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name-row">
+                                <span class="company-name">Nominal</span>
+                                <div class="company-links">
+                                    <a href="https://www.nominal.io/" target="_blank" class="company-link website" title="Website">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    </a>
+                                    <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003IrwhMQAR/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <span class="company-stage series-a">Series A</span>
+                        </div>
+                    </div>
+                    <p class="company-description">Hardware data platform for test and simulation data management.</p>
+                    <div class="company-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Investors</span>
+                            <div class="investors-list">
+                                <a href="https://www.sequoiacap.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=sequoiacap.com&sz=32" alt="Sequoia">Sequoia
+                                </a>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Founders</span>
+                            <div class="founders-list">
+                                <a href="https://linkedin.com/in/cameron-mccord/" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Cameron McCord
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sift -->
+                <div class="company-card" data-met="true" data-series="series-a">
+                    <div class="met-badge" title="Met with team">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                        Met
+                    </div>
+                    <div class="company-card-header">
+                        <div class="company-favicon">
+                            <img src="https://www.google.com/s2/favicons?domain=siftstack.com&sz=64" alt="Sift" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <span class="fallback" style="display:none;">S</span>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name-row">
+                                <span class="company-name">Sift</span>
+                                <div class="company-links">
+                                    <a href="https://www.siftstack.com/" target="_blank" class="company-link website" title="Website">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    </a>
+                                    <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us0000000We3yIAC/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <span class="company-stage series-a">Series A</span>
+                        </div>
+                    </div>
+                    <p class="company-description">Hardware data and simulation platform.</p>
+                    <div class="company-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Investors</span>
+                            <div class="investors-list">
+                                <a href="https://gradient.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=gradient.com&sz=32" alt="Gradient">Gradient
+                                </a>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Founders</span>
+                            <div class="founders-list">
+                                <a href="https://linkedin.com/in/karthikgollapudi" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Karthik Gollapudi
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="company-notes">
+                        <p>Raising in H1 2026, but have heard they are only doing alright, not exploding.</p>
+                    </div>
+                </div>
+
+                <!-- Vinci -->
+                <div class="company-card highlighted" data-met="true" data-series="series-a">
+                    <div class="met-badge" title="Met with team">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                        Met
+                    </div>
+                    <div class="company-card-header">
+                        <div class="company-favicon">
+                            <img src="https://www.google.com/s2/favicons?domain=getvinci.ai&sz=64" alt="Vinci" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <span class="fallback" style="display:none;">V</span>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name-row">
+                                <span class="company-name">Vinci</span>
+                                <div class="company-links">
+                                    <a href="https://getvinci.ai/" target="_blank" class="company-link website" title="Website">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    </a>
+                                    <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003NZiE5QAL/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <span class="company-stage series-a">Series A</span>
+                        </div>
+                    </div>
+                    <p class="company-description">AI-powered physics simulation platform.</p>
+                    <div class="company-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Investors</span>
+                            <div class="investors-list">
+                                <a href="https://www.khoslaventures.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=khoslaventures.com&sz=32" alt="Khosla">Khosla Ventures
+                                </a>
+                                <a href="https://xora.vc/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=xora.vc&sz=32" alt="Xora">Xora Innovation
+                                </a>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Founders</span>
+                            <div class="founders-list">
+                                <a href="https://linkedin.com/in/hardikkabaria" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Hardik Kabaria
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="company-notes">
+                        <p>We bid and lost, but seems like things have moved more slowly than we expected.</p>
+                    </div>
+                    <div class="ic-info">
+                        <span class="ic-info-text">Brought to <strong>Investment Committee</strong> in May 2025</span>
+                        <a href="https://scalevp.app.box.com/file/1858016564442?s=yfkdshgy3ihf3vbtxh2ui9lluj58rzjg" target="_blank" class="memo-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            Memo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Luminary Cloud -->
+                <div class="company-card" data-met="true" data-series="series-b">
+                    <div class="met-badge" title="Met with team">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                        Met
+                    </div>
+                    <div class="company-card-header">
+                        <div class="company-favicon">
+                            <img src="https://www.google.com/s2/favicons?domain=luminarycloud.com&sz=64" alt="Luminary Cloud" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <span class="fallback" style="display:none;">L</span>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name-row">
+                                <span class="company-name">Luminary Cloud</span>
+                                <div class="company-links">
+                                    <a href="https://luminarycloud.com/" target="_blank" class="company-link website" title="Website">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    </a>
+                                    <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003FjrCnQAJ/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <span class="company-stage series-b">Series B</span>
+                        </div>
+                    </div>
+                    <p class="company-description">Cloud-based physics simulation platform.</p>
+                    <div class="company-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Investors</span>
+                            <div class="investors-list">
+                                <a href="https://www.shv.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=shv.com&sz=32" alt="SHV">Sutter Hill Ventures
+                                </a>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Founders</span>
+                            <div class="founders-list">
+                                <a href="https://linkedin.com/in/peteschlampp/" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Pete Schlampp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="company-notes">
+                        <p>We saw them in June and turned down. Traction was okay, they were still figuring out what exactly to do, and the financial situation didn't make sense for us.</p>
+                    </div>
+                </div>
+
+                <!-- Beyond Math -->
+                <div class="company-card" data-met="false" data-series="seed">
+                    <div class="company-card-header">
+                        <div class="company-favicon">
+                            <img src="https://www.google.com/s2/favicons?domain=beyondmath.com&sz=64" alt="Beyond Math" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <span class="fallback" style="display:none;">B</span>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name-row">
+                                <span class="company-name">Beyond Math</span>
+                                <div class="company-links">
+                                    <a href="https://beyondmath.com/" target="_blank" class="company-link website" title="Website">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    </a>
+                                    <a href="https://scalevp.lightning.force.com/lightning/r/Account/0016R00003LKvZyQAL/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <span class="company-stage seed">Seed</span>
+                        </div>
+                    </div>
+                    <p class="company-description">Physics simulation platform.</p>
+                    <div class="company-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Investors</span>
+                            <div class="investors-list">
+                                <a href="https://www.insightpartners.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=insightpartners.com&sz=32" alt="Insight">Insight
+                                </a>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Founders</span>
+                            <div class="founders-list">
+                                <a href="https://linkedin.com/in/alanpatterson/" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Alan Patterson
+                                </a>
+                                <a href="https://linkedin.com/in/darren-garvey/" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Darren Garvey
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navier -->
+                <div class="company-card" data-met="true" data-series="seed">
+                    <div class="met-badge" title="Met with team">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                        Met
+                    </div>
+                    <div class="company-card-header">
+                        <div class="company-favicon">
+                            <img src="https://www.google.com/s2/favicons?domain=navier.ai&sz=64" alt="Navier" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <span class="fallback" style="display:none;">N</span>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name-row">
+                                <span class="company-name">Navier</span>
+                                <div class="company-links">
+                                    <a href="https://www.navier.ai/" target="_blank" class="company-link website" title="Website">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    </a>
+                                    <a href="https://scalevp.lightning.force.com/lightning/r/Account/001Us000004VVGaIAO/view" target="_blank" class="company-link salesforce" title="Salesforce">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.006 5.415a4.195 4.195 0 0 1 3.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.45 0-.884-.06-1.305-.165a3.843 3.843 0 0 1-3.405 2.055c-.57 0-1.11-.12-1.605-.345a4.782 4.782 0 0 1-4.41 2.925c-2.34 0-4.32-1.665-4.755-3.885A4.17 4.17 0 0 1 0 12.689c0-2.34 1.905-4.26 4.26-4.26.405 0 .795.06 1.17.165a4.478 4.478 0 0 1 4.576-3.179z"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <span class="company-stage seed">Seed</span>
+                        </div>
+                    </div>
+                    <p class="company-description">AI-powered physics simulation.</p>
+                    <div class="company-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Investors</span>
+                            <div class="investors-list">
+                                <a href="https://www.gc.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=gc.com&sz=32" alt="GC">General Catalyst
+                                </a>
+                                <a href="https://www.gv.com/" target="_blank" class="investor-link">
+                                    <img src="https://www.google.com/s2/favicons?domain=gv.com&sz=32" alt="GV">GV
+                                </a>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Founders</span>
+                            <div class="founders-list">
+                                <a href="https://linkedin.com/in/cameronflannery/" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Cameron Flannery
+                                </a>
+                                <a href="https://linkedin.com/in/evankay1/" target="_blank" class="founder-link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    Evan Kay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="company-notes">
+                        <p>They didn't have a product when we met in March 2025, and they seem to have somewhat pivoted since.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hardware Collaboration Section -->
+        <section id="collaboration" class="section">
+            <div class="section-header">
+                <h2>Hardware Collaboration</h2>
+                <span class="interest-badge not-interested">Not Interested</span>
+            </div>
+            <div class="not-interested-content">
+                <h3>Why We're Not Focused Here</h3>
+                <p>We bid on what we thought was the winner here (CoLab) in August 2025, but we lost. There are some others (Flow, AllSpice), but not sure if they are super interesting. They are also going after the PLM category, which we saw from CoLab is a big-ish category, but probably not big enough to sustain multiple winners. Growth rate of these will also be lower compared to products that can either displace work or significantly increase the speed of work.</p>
+                <p><strong>Note:</strong> AllSpice looks like they actually pivoted now to do something similar to Cady Solutions.</p>
+                <h3>Companies in This Space</h3>
+                <div class="company-links-list">
+                    <a href="https://www.colabsoftware.com/" target="_blank" class="company-link-item">
+                        <img src="https://www.google.com/s2/favicons?domain=colabsoftware.com&sz=32" alt="CoLab">
+                        CoLab
+                    </a>
+                    <a href="https://flowengineering.com/" target="_blank" class="company-link-item">
+                        <img src="https://www.google.com/s2/favicons?domain=flowengineering.com&sz=32" alt="Flow">
+                        Flow
+                    </a>
+                    <a href="https://www.allspice.io/" target="_blank" class="company-link-item">
+                        <img src="https://www.google.com/s2/favicons?domain=allspice.io&sz=32" alt="AllSpice">
+                        AllSpice
+                    </a>
+                </div>
+                <div class="ic-highlight" style="margin-top: 16px;">
+                    <span class="ic-highlight-text">We brought <strong>CoLab</strong> into Investment Committee in August 2025</span>
+                    <a href="https://scalevp.app.box.com/file/1951317498885?s=hu2zacerd1jrsew1mzaauqfsv4puq1hf" target="_blank" class="memo-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        Memo
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI for Mechanical Engineering Section -->
+        <section id="mechanical" class="section">
+            <div class="section-header">
+                <h2>AI for Mechanical Engineering</h2>
+                <span class="interest-badge not-interested">Not Interested</span>
+            </div>
+            <div class="not-interested-content">
+                <h3>Why We're Not Focused Here</h3>
+                <p>Models don't really work for this right now. We've seen little to no adoption of the tools there so far (Zoo primarily). Probably worth tracking since this may just be too early, but will not focus / do active work here.</p>
+                <h3>Companies to Track</h3>
+                <div class="company-links-list">
+                    <a href="https://zoo.dev/" target="_blank" class="company-link-item">
+                        <img src="https://www.google.com/s2/favicons?domain=zoo.dev&sz=32" alt="Zoo">
+                        Zoo
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav-item[href]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').slice(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Active state management for sidebar
+        const sections = document.querySelectorAll('.section, .subsection');
+        const navItems = document.querySelectorAll('.nav-item[href]');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -60% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navItems.forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('href') === `#${id}`) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            if (section.id) {
+                observer.observe(section);
+            }
+        });
+
+        // Favicon fallback handling
+        document.querySelectorAll('.company-favicon img').forEach(img => {
+            img.addEventListener('error', function() {
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'flex';
+            });
+        });
+
+        // Filter functionality for AI Electronics section
+        const electronicsFilters = {
+            met: 'all',
+            series: 'all'
+        };
+
+        // Filter functionality for Simulation section
+        const simFilters = {
+            'sim-met': 'all',
+            'sim-series': 'all'
+        };
+
+        // Get company cards for each section
+        const electronicsGrid = document.querySelector('.company-grid:not(#sim-company-grid)');
+        const simGrid = document.getElementById('sim-company-grid');
+
+        const electronicsCards = electronicsGrid ? electronicsGrid.querySelectorAll('.company-card[data-met]') : [];
+        const simCards = simGrid ? simGrid.querySelectorAll('.company-card[data-met]') : [];
+
+        const visibleCountEl = document.getElementById('visible-count');
+        const totalCountEl = document.getElementById('total-count');
+
+        // Set initial total count (only for electronics section)
+        if (totalCountEl) totalCountEl.textContent = electronicsCards.length;
+
+        function applyElectronicsFilters() {
+            let visibleCount = 0;
+
+            electronicsCards.forEach(card => {
+                const metValue = card.dataset.met;
+                const seriesValue = card.dataset.series;
+
+                const metMatch = electronicsFilters.met === 'all' || metValue === electronicsFilters.met;
+                const seriesMatch = electronicsFilters.series === 'all' || seriesValue === electronicsFilters.series;
+
+                if (metMatch && seriesMatch) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (visibleCountEl) visibleCountEl.textContent = visibleCount;
+        }
+
+        function applySimFilters() {
+            simCards.forEach(card => {
+                const metValue = card.dataset.met;
+                const seriesValue = card.dataset.series;
+
+                const metMatch = simFilters['sim-met'] === 'all' || metValue === simFilters['sim-met'];
+                const seriesMatch = simFilters['sim-series'] === 'all' || seriesValue === simFilters['sim-series'];
+
+                if (metMatch && seriesMatch) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Add click handlers to filter buttons
+        document.querySelectorAll('.filter-buttons').forEach(group => {
+            const filterType = group.dataset.filter;
+
+            group.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active state
+                    group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // Determine which filter set to update
+                    if (filterType.startsWith('sim-')) {
+                        simFilters[filterType] = btn.dataset.value;
+                        applySimFilters();
+                    } else {
+                        electronicsFilters[filterType] = btn.dataset.value;
+                        applyElectronicsFilters();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
